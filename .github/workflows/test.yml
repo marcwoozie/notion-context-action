@@ -1,0 +1,20 @@
+name: Test Action
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test Action
+        uses: ./
+        with:
+          notion_token: ${{ secrets.NOTION_TOKEN }}
+          pr_body: |
+            Test PR with Notion link:
+            https://www.notion.so/test/Test-Page-1234567890abcdef1234567890abcdef

@@ -1,0 +1,31 @@
+name: 'Notion Context Action'
+description: 'Fetch Notion page content and convert to Markdown for PR context'
+branding:
+  icon: 'file-text'
+  color: 'blue'
+
+inputs:
+  notion_token:
+    description: 'Notion Integration Token'
+    required: true
+  pr_body:
+    description: 'Pull Request body text'
+    required: true
+  url_pattern:
+    description: 'Notion URL pattern to search for'
+    required: false
+    default: 'https://www.notion.so/'
+
+outputs:
+  content:
+    description: 'Notion page content as Markdown'
+  found:
+    description: 'Whether a Notion URL was found (true/false)'
+  url:
+    description: 'The Notion URL that was found'
+  page_id:
+    description: 'The extracted Notion page ID'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
